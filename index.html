@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Aşk Sayacı</title>
+<style>
+  :root{
+    --bg:#0f0622;
+    --card:#120826;
+    --accent:#ff6b9f;
+    --muted:#bfb5d9;
+    --glass: rgba(255,255,255,0.04);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:
+      radial-gradient(1200px 600px at 10% 10%, rgba(255,107,159,0.08), transparent 6%),
+      radial-gradient(1000px 500px at 90% 90%, rgba(86,81,255,0.06), transparent 8%),
+      var(--bg);
+    color: #fff;
+    padding:20px;
+  }
+
+  .card{
+    width:100%;
+    max-width:460px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:18px;
+    padding:20px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .header{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .avatar{
+    width:64px;height:64px;border-radius:14px;
+    background: linear-gradient(135deg,var(--accent), #7b61ff);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:20px;color:#fff;
+    box-shadow:0 6px 20px rgba(118,30,120,0.2);
+  }
+  .names{
+    flex:1;
+  }
+  .names h1{
+    margin:0;font-size:18px;letter-spacing:0.6px;
+  }
+  .names p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+
+  .big-heart{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    margin:12px 0;
+    gap:10px;
+  }
+
+  .counter-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    margin-top:10px;
+  }
+  .counter{
+    background:var(--glass);
+    border-radius:12px;
+    padding:12px;
+    min-height:72px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+  }
+  .counter .val{
+    font-weight:700;
+    font-size:20px;
+  }
+  .counter .lbl{font-size:12px;color:var(--muted);margin-top:4px}
+
+  .poem{
+    margin-top:14px;
+    padding:12px;
+    border-radius:10px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+    font-size:14px;
+    line-height:1.35;
+    color:#ffeef6;
+    min-height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap:8px;
+    flex-direction:column;
+  }
+
+  .controls{
+    margin-top:14px;
+    display:flex;
+    gap:10px;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .btn{
+    background:transparent;border:1px solid rgba(255,255,255,0.06);
+    padding:8px 12px;border-radius:10px;color:var(--muted);
+    font-weight:600;font-size:13px;cursor:pointer;
+  }
+  .btn.primary{
+    background: linear-gradient(90deg,var(--accent), #7b61ff);
+    border:none;color:white;
+    box-shadow:0 8px 24px rgba(123,97,255,0.18);
+  }
+
+  .small{
+    font-size:12px;color:var(--muted)
+  }
+
+  /* heart pulse */
+  .heart {
+    width:46px;height:46px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background: linear-gradient(180deg,#fff0,#fff0);
+    filter: drop-shadow(0 6px 20px rgba(255,107,159,0.12));
+    transform-origin:center;
+    animation: pulse 1.6s infinite;
+  }
+  .heart svg{transform:translateY(-2px)}
+  @keyframes pulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.06)}
+    100%{transform:scale(1)}
+  }
+
+  /* responsive */
+  @media (max-width:420px){
+    .avatar{width:56px;height:56px}
+  }
+</style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="header">
+      <div class="avatar" id="avatar">❤</div>
+      <div class="names">
+        <h1 id="title">Sefo ❤️ Ezgi</h1>
+        <p id="subtitle">Birlikte geçirilen süreci takip et</p>
+      </div>
+      <div class="big-heart">
+        <div class="heart" title="aşk atımı">
+          <!-- simple heart svg -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <path d="M12 21s-7.5-4.5-9.5-7.5C-0.5 8 5 4 7.5 6.5 9 8 12 11 12 11s3-3 4.5-4.5C19 4 24.5 8 21.5 13.5 19.5 16.5 12 21 12 21z" fill="url(#g)"/>
+            <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff6b9f"/><stop offset="1" stop-color="#7b61ff"/></linearGradient></defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="counter-grid" aria-live="polite">
+      <div class="counter">
+        <div class="val" id="sinceYears">—</div>
+        <div class="lbl">Tanışalı</div>
+      </div>
+      <div class="counter">
+        <div class="val" id="togetherDays">—</div>
+        <div class="lbl">Beraberlik süresi</div>
+      </div>
+      <div class="counter">
+        <div class="val" id="lovepower">—</div>
+        <div class="lbl">Aşk endeksi</div>
+      </div>
+      <div class="counter">
+        <div class="val" id="secondsAlive">—</div>
+        <div class="lbl">Anlık kalp atımı</div>
+      </div>
+    </div>
+
+    <div class="poem" id="poemArea">
+      <div id="poemLine1">Sefo ile Ezgi'nin hikayesi...</div>
+      <div id="poemLine2" class="small">Her saniye daha da büyüyor.</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="randomize">Rastgele Yenile</button>
+      <button class="btn primary" id="celebrate">Kutla 🎉</button>
+    </div>
+  </div>
+
+<script>
+let Sefo = "Sefo";
+let Ezgi = "Ezgi";
+
+// Başlangıç tarihi (burayı değiştir)
+const startDate = new Date("2025-09-14");
+
+// Utility
+function getRandomInt(min, max){
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// DOM refs
+const title = document.getElementById('title');
+const subtitle = document.getElementById('subtitle');
+const avatar = document.getElementById('avatar');
+const sinceYears = document.getElementById('sinceYears');
+const togetherDays = document.getElementById('togetherDays');
+const lovepower = document.getElementById('lovepower');
+const secondsAlive = document.getElementById('secondsAlive');
+const poemLine1 = document.getElementById('poemLine1');
+const poemLine2 = document.getElementById('poemLine2');
+
+function render(){
+  title.textContent = `${Sefo} ❤️ ${Ezgi}`;
+  subtitle.textContent = `${Sefo} ile ${Ezgi} için özel sayaç`;
+  avatar.textContent = (Sefo[0] || "İ") + (Ezgi[0] || "İ");
+
+  // Tarih hesaplama
+  const now = new Date();
+  const diffMs = now - startDate;
+  const days = Math.floor(diffMs / (1000*60*60*24));
+  const years = Math.floor(days / 365);
+
+  sinceYears.textContent = `${years} yıl`;
+  togetherDays.textContent = `${days} gün`;
+  lovepower.textContent = `${getRandomInt(60,100)}%`;
+  secondsAlive.textContent = `${getRandomInt(60,120)} bpm`;
+
+  const poems = [
+    ["Gözlerin sabah gibi, içim aydınlık olsun.", "Yanında her şey daha güzel, sen yeter ki gül."],
+    ["Sen gülünce dünya daha yakın geliyor bana.", "Adınla başlar günüm, sevdanla biter gecem."],
+    ["Birlikte olduğumuz her saniye, yeni bir şarkı.", "Ellerimiz birbirine değince zaman duruyor."],
+    ["Kalbim sana söz verdi, susmayacak hiç.", "Sefo ve Ezgi — iki basit kelime, koca bir evren."]
+  ];
+  const choice = poems[getRandomInt(0, poems.length-1)];
+  poemLine1.textContent = choice[0];
+  poemLine2.textContent = choice[1];
+}
+render();
+
+setInterval(()=> {
+  secondsAlive.textContent = `${getRandomInt(55,120)} bpm`;
+}, 1000);
+
+// Kutlama
+document.getElementById('celebrate').addEventListener('click', ()=> {
+  confettiBurst();
+});
+
+// Rastgele yenile butonu
+document.getElementById('randomize').addEventListener('click', ()=> {
+  render();
+});
+
+// Konfeti
+function confettiBurst(){
+  const canvas = document.createElement('canvas');
+  canvas.style.position = 'fixed';
+  canvas.style.left = 0; canvas.style.top = 0;
+  canvas.style.width = '100%'; canvas.style.height = '100%';
+  canvas.style.zIndex = 9999;
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  const pieces = [];
+  const colors = ["#ff6b9f","#ffd166","#7b61ff","#6be7ff","#ff8fb1"];
+  for(let i=0;i<80;i++){
+    pieces.push({
+      x: innerWidth/2 + getRandomInt(-200,200),
+      y: innerHeight/2 + getRandomInt(-100,100),
+      vx: (Math.random()-0.5)*8,
+      vy: (Math.random()-0.8)*8 - 2,
+      s: getRandomInt(6,12),
+      c: colors[getRandomInt(0,colors.length-1)],
+      rot: Math.random()*Math.PI*2
+    });
+  }
+  let t=0;
+  function draw(){
+    t++;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(const p of pieces){
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.25;
+      p.rot += 0.1;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.s/2, -p.s/2, p.s, p.s*0.6);
+      ctx.restore();
+    }
+    if(t<120) requestAnimationFrame(draw);
+    else canvas.remove();
+  }
+  draw();
+}
+</script>
+</body>
+  </html>
